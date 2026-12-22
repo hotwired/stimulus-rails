@@ -15,6 +15,10 @@ end
 say "Install Stimulus"
 if (Rails.root.join("bun.config.js")).exist?
   run "bun add @hotwired/stimulus"
+elsif Rails.root.join("package-lock.json").exist?
+  run "npm install @hotwired/stimulus"
+elsif Rails.root.join("pnpm-lock.yaml").exist?
+  run "pnpm add @hotwired/stimulus"
 else
   run "yarn add @hotwired/stimulus"
 end
